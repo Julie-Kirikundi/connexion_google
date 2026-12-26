@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IR JULIE - Espace VIP & Connexion Google</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Identity Services SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 min-h-screen text-slate-100 flex flex-col justify-between font-sans selection:bg-rose-500 selection:text-white">
+
+    <!-- Header / Brand Bar -->
+    <header class="w-full max-w-7xl mx-auto p-6 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-rose-600 to-indigo-600 flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-rose-500/20">
+                IJ
+            </div>
+            <div>
+                <span class="text-2xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-purple-300 to-indigo-400">
+                    IR JULIE
+                </span>
+                <span class="block text-[10px] text-rose-300 tracking-widest uppercase font-semibold">Official VIP Portal</span>
+            </div>
+        </div>
+        <div class="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 backdrop-blur-md">
+            🔒 Sécurisé & Exclusif
+        </div>
+    </header>
+
+    <!-- Main Content Card -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-slate-900/90 backdrop-blur-xl p-8 sm:p-10 rounded-[2.5rem] border border-white/10 shadow-2xl shadow-rose-950/40 text-center space-y-8 relative overflow-hidden">
+
+            <!-- Ambient Glow Effect -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Profile Photo Showcase (`JULIE.jpg`) -->
+            <div class="relative inline-block mx-auto group">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-rose-500 to-indigo-500 blur opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                <img src="JULIE.jpg" alt="Julie Portrait" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-slate-900 shadow-xl">
+                <div class="absolute bottom-0 right-0 bg-rose-600 text-white p-1.5 rounded-full border-2 border-slate-900 shadow">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM5.38 15.62a6 6 0 019.24 0 6 6 0 01-9.24 0zm4.62-3.62a3 3 0 100-6 3 3 0 000 6z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <div class="space-y-2">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Espace Privé IR JULIE</h1>
+                <p class="text-slate-400 text-sm max-w-sm mx-auto">Veuillez vous authentifier avec votre compte Google pour accéder aux contenus et services exclusifs.</p>
+            </div>
+
+            <!-- Google Sign-In Container -->
+            <div class="pt-2 flex flex-col items-center justify-center">
+                <div id="g_id_onload"
+                     data-client_id="271337269871-c1pr9b5q6hncnicp5d4sc7h0ka98m7dh.apps.googleusercontent.com"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-shape="pill"
+                     data-theme="filled_blue"
+                     data-text="signin_with"
+                     data-size="large"
+                     data-logo_alignment="left"
+                     data-width="300">
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-2 gap-3 text-left pt-2">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5 text-xs backdrop-blur">
+                    <div class="text-rose-400 font-semibold mb-1 flex items-center gap-1.5">
+                        <span>✨</span> VIP Access
+                    </div>
+                    <div class="text-slate-400">Contenu réservé et personnalisé.</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5 text-xs backdrop-blur">
+                    <div class="text-indigo-400 font-semibold mb-1 flex items-center gap-1.5">
+                        <span>🛡️</span> Sécurité Google
+                    </div>
+                    <div class="text-slate-400">Authentification OAuth 2.0 certifiée.</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center p-6 text-xs text-slate-500">
+        &copy; 2026 <strong>IR JULIE</strong>. Tous droits réservés.
+    </footer>
+
+    <!-- JavaScript Handling -->
+    <script>
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                console.error("Erreur de décodage du jeton JWT:", e);
+                return null;
+            }
+        }
+
+        function handleCredentialResponse(response) {
+            const userPayload = parseJwt(response.credential);
+            if (userPayload) {
+                localStorage.setItem('google_user', JSON.stringify(userPayload));
+                window.location.href = 'home.html';
+            } else {
+                alert("Erreur lors de la récupération des données utilisateur.");
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const existingUser = localStorage.getItem('google_user');
+            if (existingUser) {
+                window.location.href = 'home.html';
+            }
+        });
+    </script>
+</body>
+</html>
